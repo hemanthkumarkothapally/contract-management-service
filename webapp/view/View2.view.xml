@@ -1,0 +1,71 @@
+<mvc:View controllerName="cms.project1.controller.View2"
+     xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns:l="sap.ui.layout">
+    <l:ResponsiveSplitter defaultPane="default">
+        <l:PaneContainer orientation="Vertical">
+            <l:SplitPane requiredParentWidth="800">
+                <l:layoutData>
+                    <l:SplitterLayoutData size="auto" />
+                </l:layoutData>
+                <Page id="createProductsPage" showHeader="false">
+                    <content>
+                        <IconTabBar id="iconTabBar" class="noBottomLine" expandable="false" backgroundDesign="Transparent" headerMode="Inline" selectedKey="BasicInfo" select="onTabSelect">
+                            <items>
+                                <IconTabFilter key="BasicInfo" text="Basic_Information">
+                                    <OverflowToolbar class="customToolbar" design="Transparent" height="3rem">
+                                        <Title class="sapUiSmallMarginBegin" titleStyle="H4" text="{Create_Contract_Progress}"/>
+                                        <ProgressIndicator class="sapUiMediumMarginBegin sapUiSmallMarginBottom" percentValue="5" state="None" width="50%"/>
+                                        <Title titleStyle="H5" text="5%" />
+                                        <ToolbarSpacer/>
+                                        <Button class="sapUiTinyMarginEnd" type="Neutral" app:footer="ShowPane" icon="sap-icon://history" press="onVersionHistory" />
+                                        <ToolbarSeparator class="sapUiSmallMarginEnd"/>
+                                        <HBox class="sapUiMediumMarginEnd">
+                                            <Button text="Save" type="Emphasized" icon="sap-icon://save" press="handleSaveProduct"/>
+                                            <Button class="sapUiTinyMarginBegin" text="Cancel" icon="sap-icon://decline" press="onNavigation('Products')" visible="{appModel>/isButtonVisible}"/>
+                                        </HBox>
+                                    </OverflowToolbar>
+                                    <core:Fragment fragmentName="cms.project1.view.BasicInformation" type="XML" />
+                                </IconTabFilter>
+                                <IconTabFilter key="Specifications" text="Details" >
+                                    <OverflowToolbar class="customToolbar" design="Transparent" height="3rem">
+                                        <Title class="sapUiSmallMarginBegin" titleStyle="H4" text="Create_Contract_Progress" />
+                                        <ProgressIndicator class="sapUiMediumMarginBegin sapUiSmallMarginBottom" percentValue="35" state="None" width="50%"/>
+                                        <Title titleStyle="H5" text="35%" />
+                                        <ToolbarSpacer/>
+                                        <Button class="sapUiTinyMarginEnd" type="Neutral" app:footer="ShowPane" icon="sap-icon://history" press="onVersionHistory" />
+                                        <ToolbarSeparator class="sapUiSmallMarginEnd" visible="{appModel>/isButtonVisible}"/>
+                                        <HBox class="sapUiMediumMarginEnd">
+                                            <Button text="Save" type="Emphasized" icon="sap-icon://save" press="handleSaveProduct" />
+                                            <Button class="sapUiTinyMarginBegin" text="Cancel" icon="sap-icon://decline" press="onNavigation('Products')"/>
+                                        </HBox>
+                                    </OverflowToolbar>
+                                    <core:Fragment fragmentName="cms.project1.view.Details" type="XML" />
+                                </IconTabFilter>
+                                
+                                <IconTabFilter key="Assets" text="Attachments" >
+                                    <OverflowToolbar class="customToolbar" design="Transparent" height="3rem">
+                                        <Title class="sapUiSmallMarginBegin" titleStyle="H4" text="Create_Contract_Progress" />
+                                        <ProgressIndicator class="sapUiMediumMarginBegin sapUiSmallMarginBottom" percentValue="70" state="None" width="50%"/>
+                                        <Title titleStyle="H5" text="70%" />
+                                        <ToolbarSpacer/>
+                                        <Button class="sapUiMediumMarginEnd" type="Neutral" app:footer="ShowPane" icon="sap-icon://history" press="onVersionHistory"/>
+                                    </OverflowToolbar>
+                                    <core:Fragment fragmentName="cms.project1.view.Attachments" type="XML" />               
+                                                     </IconTabFilter>
+                                <IconTabFilter key="ProdPrev" text="Contract Preview" visible="{= ${appModel>/isProductPreviewVisible} &amp;&amp; (${appModel>/userRole} === 'admin' || ${appModel>/userRole} === 'catManager')}" >
+                                    <OverflowToolbar class="customToolbar" design="Transparent" height="3rem">
+                                        <ToolbarSpacer/>
+                                        <Button class="sapUiMediumMarginEnd" type="Neutral" app:footer="ShowPane" icon="sap-icon://history" press="onVersionHistory"/>
+                                    </OverflowToolbar>
+<core:Fragment fragmentName="cms.project1.view.Preview" type="XML" />                                 </IconTabFilter>
+                            </items>
+                        </IconTabBar>
+                    </content>
+                </Page>
+            </l:SplitPane>
+        </l:PaneContainer>
+    </l:ResponsiveSplitter>
+</mvc:View>

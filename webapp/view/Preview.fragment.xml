@@ -1,0 +1,205 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+    
+    <VBox class="sapUiLargeMarginTop sapUiLargeMarginBottom">
+        
+        <form:SimpleForm
+            editable="false"
+            layout="ResponsiveGridLayout"
+            class="sapUiLargeMarginBeginEnd"
+            title="Contract Details Preview"
+            columnsL="2"
+            columnsXL="3"
+            labelSpanL="4"
+            labelSpanM="4"
+            emptySpanL="0"
+        >
+            <form:content>
+                
+                <!-- 0. Contract Header Information -->
+                <core:Title text="General Information" />
+                
+                <Label text="Contract Title"/>
+                <Text text="{contractData>/ContractTitle}" />
+
+                <Label text="Contract Number / Reference ID"/>
+                <Text text="{contractData>/ContractNumber}" />
+
+                <Label text="Contract Type"/>
+                <!-- NOTE: For presentation, the bound key is displayed. A formatter would be needed here to display the full name (e.g., 'Agreement' instead of 'AGR') -->
+                <Text text="{contractData>/ContractTypeID}" /> 
+
+                <Label text="Related Master Agreement"/>
+                <Text text="{contractData>/MasterAgreementID}" />
+
+                <Label text="Project / Business Unit"/>
+                <!-- NOTE: For presentation, the bound key is displayed. -->
+                <Text text="{contractData>/BusinessUnitID}" />
+                
+                
+                <!-- 1. Parties Tab Content -->
+                <core:Title text="Parties" />
+
+                <Label text="Contracting Entity"/>
+                <Text text="{contractData>/ContractingEntity}" />
+
+                <Label text="Counterparty Legal Name(s)"/>
+                <!-- Displaying tokens as a comma-separated list -->
+                <Text text="{contractData>/CounterpartiesList}" />
+                
+                <Label text="Counterparty Type"/>
+                <Text text="{contractData>/CounterpartyTypeID}" />
+                
+                <Label text="Counterparty Registered Address"/>
+                <Text text="{contractData>/CounterpartyAddress}" />
+
+                <Label text="Country of Incorporation"/>
+                <Text text="{contractData>/CountryOfIncorporation}" />
+
+                <!-- 1.1 Counterparty Contact Details -->
+                <core:Title text="Counterparty Contact Details" />
+                
+                <Label text="Contact Person Name"/>
+                <Text text="{contractData>/ContactName}" />
+                
+                <Label text="Designation"/>
+                <Text text="{contractData>/ContactDesignation}" />
+                
+                <Label text="Email"/>
+                <Text text="{contractData>/ContactEmail}" />
+                
+                <Label text="Phone Number"/>
+                <Text text="{contractData>/ContactPhone}" />
+
+                
+                <!-- 2. Dates Tab Content -->
+                <core:Title text="Key Dates and Periods" />
+
+                <Label text="Effective Date"/>
+                <Text text="{contractData>/EffectiveDate}" />
+
+                <Label text="Execution / Signature Date"/>
+                <Text text="{contractData>/SignatureDate}" />
+
+                <Label text="Commencement Date"/>
+                <Text text="{contractData>/CommencementDate}" />
+
+                <Label text="Expiry Date"/>
+                <Text text="{contractData>/ExpiryDate}" />
+
+                <Label text="Renewal Option / Terms"/>
+                <Text text="{contractData>/RenewalTerms}" />
+                
+                <Label text="Notice Period (Termination/Renewal)"/>
+                <Text text="{contractData>/NoticePeriod}" />
+
+                <Label text="Key Milestone Dates"/>
+                <Text text="{contractData>/Milestones}" />
+
+                
+                <!-- 3. Financials Tab Content -->
+                <core:Title text="Financial Details" />
+
+                <Label text="Contract Value (Total)"/>
+                <Text text="{contractData>/TotalContractValue}" />
+
+                <Label text="Currency"/>
+                <Text text="{contractData>/Currency}" />
+
+                <Label text="Payment Terms"/>
+                <Text text="{contractData>/PaymentTerms}" />
+                
+                <Label text="Applicable Taxes/Duties"/>
+                <Text text="{contractData>/TaxesDuties}" />
+
+                <Label text="Performance Security / Retention"/>
+                <Text text="{contractData>/RetentionDetails}" />
+
+                <Label text="Price Escalation/Revision Clause"/>
+                <Text text="{contractData>/PriceEscalationClause}" />
+
+                
+                <!-- 4. Obligations/Deliverables Tab Content -->
+                <core:Title text="Obligations and Deliverables" />
+
+                <Label text="Deliverables/Services Summary"/>
+                <Text text="{contractData>/DeliverablesSummary}" />
+
+                <Label text="Performance Standards / KPIs"/>
+                <Text text="{contractData>/KPIs}" />
+
+                <Label text="Reporting Requirements"/>
+                <Text text="{contractData>/ReportingRequirements}" />
+                
+                <Label text="Insurance Requirements"/>
+                <Text text="{contractData>/InsuranceRequirements}" />
+
+                <Label text="Subcontracting Permitted?"/>
+                <Text text="{= ${contractData>/SubcontractingAllowed} ? 'Yes' : 'No' }" />
+
+                
+                <!-- 5. Legal and Risk Provisions Tab Content -->
+                <core:Title text="Legal and Risk Provisions" />
+
+                <Label text="Governing Law"/>
+                <Text text="{contractData>/GoverningLaw}" />
+
+                <Label text="Dispute Resolution Mechanism"/>
+                <Text text="{contractData>/DisputeResolution}" />
+
+                <Label text="Limitation of Liability"/>
+                <Text text="{contractData>/LimitationOfLiability}" />
+
+                <Label text="Confidentiality Obligations"/>
+                <Text text="{contractData>/Confidentiality}" />
+
+                <Label text="Intellectual Property Rights"/>
+                <Text text="{contractData>/IPR}" />
+
+                <Label text="Compliance Requirements"/>
+                <Text text="{contractData>/ComplianceRequirements}" />
+                
+                
+                <!-- 6. Lifecycle Management Tab Content -->
+                <core:Title text="Lifecycle Management" />
+
+                <Label text="Contract Owner"/>
+                <Text text="{contractData>/ContractOwnerID}" />
+                
+                <Label text="Legal Reviewer / Approver"/>
+                <Text text="{contractData>/LegalReviewerID}" />
+
+                <Label text="Commercial Approver"/>
+                <Text text="{contractData>/CommercialApproverID}" />
+
+                <Label text="Current Status"/>
+                <Text text="{contractData>/CurrentStatusID}" />
+
+                <Label text="Amendment/Variation References"/>
+                <Text text="{contractData>/AmendmentReferences}" />
+                
+                <Label text="Linked Documents"/>
+                <Text text="{contractData>/LinkedDocuments}" />
+                
+                
+                <!-- 7. Alerts and Monitoring Tab Content -->
+                <core:Title text="Alerts and Monitoring" />
+
+                <Label text="Renewal Alert Period"/>
+                <Text text="{contractData>/RenewalAlertDays}" />
+
+                <Label text="Performance / Obligation Review Dates"/>
+                <Text text="{contractData>/PerformanceReviewDates}" />
+                
+                <Label text="Payment Milestone Triggers"/>
+                <Text text="{contractData>/PaymentMilestoneTriggers}" />
+
+                <Label text="Audit/Compliance Check Dates"/>
+                <Text text="{contractData>/AuditCheckDates}" />
+                
+            </form:content>
+        </form:SimpleForm>
+        
+    </VBox>
+</core:FragmentDefinition>

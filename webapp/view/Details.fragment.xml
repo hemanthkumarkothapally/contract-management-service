@@ -1,0 +1,298 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+    
+    <IconTabBar id="idSpecificationBox" selectedKey="Parties" expandable="false" headerBackgroundDesign="Transparent">
+        <items>
+            <!-- 1. Parties Tab -->
+            <IconTabFilter key="Parties" text="Parties">
+                <form:SimpleForm 
+                    editable="{appModel>/isFieldEditable}" 
+                    layout="ResponsiveGridLayout"
+                    class="sapUiTinyMarginTop sapUiNoMarginBeginEnd"
+                    title="Parties Involved">
+                    <form:content>
+                        
+                        <!-- Contracting Entity -->
+                        <Label text="Contracting Entity" required="true"/>
+                        <Input value="{contractData>/ContractingEntity}" placeholder="DHI Legal Entity"/>
+
+                        <!-- Counterparty/Parties Legal Name(s) -->
+                        <Label text="Counterparty Legal Name(s)" required="true"/>
+                        <MultiInput 
+                            value="{contractData>/CounterpartiesList}" 
+                            placeholder="Enter full legal name(s)"
+                            showValueHelp="true" 
+                            valueHelpRequest="onCounterpartyValueHelp"
+                        />
+                        
+                        <!-- Counterparty Type -->
+                        <Label text="Counterparty Type"/>
+                        <ComboBox selectedKey="{contractData>/CounterpartyTypeID}" placeholder="Select type"
+                            items="{path: 'appModel>/CounterpartyTypes'}">
+                            <core:Item key="{appModel>ID}" text="{appModel>Name}"/>
+                        </ComboBox>
+                        
+                        <!-- Counterparty Registered Address -->
+                        <Label text="Counterparty Registered Address"/>
+                        <TextArea value="{contractData>/CounterpartyAddress}" rows="3" placeholder="Enter full address"/>
+
+                        <!-- Country of Incorporation -->
+                        <Label text="Country of Incorporation"/>
+                        <ComboBox selectedKey="{contractData>/CountryOfIncorporation}" placeholder="Select country"
+                            items="{path: 'appModel>/Countries'}">
+                            <core:Item key="{appModel>Code}" text="{appModel>Name}"/>
+                        </ComboBox>
+
+                    </form:content>
+                </form:SimpleForm>
+            </IconTabFilter>
+            
+            <!-- 2. Dates Tab -->
+            <IconTabFilter key="Dates" text="Dates">
+                <form:SimpleForm 
+                    editable="{appModel>/isFieldEditable}" 
+                    layout="ResponsiveGridLayout"
+                    class="sapUiTinyMarginTop sapUiNoMarginBeginEnd"
+                    title="Key Dates and Periods">
+                    <form:content>
+                        <!-- Effective Date -->
+                        <Label text="Effective Date" required="true"/>
+                        <DatePicker value="{contractData>/EffectiveDate}" displayFormat="yyyy-MM-dd"/>
+
+                        <!-- Execution / Signature Date -->
+                        <Label text="Execution / Signature Date"/>
+                        <DatePicker value="{contractData>/SignatureDate}" displayFormat="yyyy-MM-dd"/>
+
+                        <!-- Commencement Date -->
+                        <Label text="Commencement Date"/>
+                        <DatePicker value="{contractData>/CommencementDate}" displayFormat="yyyy-MM-dd"/>
+
+                        <!-- Expiry Date -->
+                        <Label text="Expiry Date" required="true"/>
+                        <DatePicker value="{contractData>/ExpiryDate}" displayFormat="yyyy-MM-dd"/>
+
+                        <!-- Renewal Option -->
+                        <Label text="Renewal Option / Terms"/>
+                        <TextArea value="{contractData>/RenewalTerms}" rows="2" placeholder="Describe renewal terms and conditions"/>
+                        
+                        <!-- Notice Period -->
+                        <Label text="Notice Period (Termination/Renewal)"/>
+                        <Input value="{contractData>/NoticePeriod}" placeholder="e.g., 90 days"/>
+
+                        <!-- Key Milestone Dates -->
+                        <Label text="Key Milestone Dates"/>
+                        <MultiInput 
+                            value="{contractData>/Milestones}" 
+                            placeholder="Enter milestone description and date"
+                            showValueHelp="true" 
+                            valueHelpRequest="onMilestoneValueHelp"
+                        />
+                    </form:content>
+                </form:SimpleForm>
+            </IconTabFilter>
+            
+            <!-- 3. Financials Tab -->
+            <IconTabFilter key="Financials" text="Financials">
+                <form:SimpleForm 
+                    editable="{appModel>/isFieldEditable}" 
+                    layout="ResponsiveGridLayout"
+                    class="sapUiTinyMarginTop sapUiNoMarginBeginEnd"
+                    title="Financial Details">
+                    <form:content>
+                        
+                        <!-- Contract Value (total) -->
+                        <Label text="Contract Value (Total)" required="true"/>
+                        <Input value="{contractData>/TotalContractValue}" type="Number" placeholder="Enter total value"/>
+
+                        <!-- Currency -->
+                        <Label text="Currency" required="true"/>
+                        <ComboBox selectedKey="{contractData>/Currency}" placeholder="Select currency"
+                            items="{path: 'appModel>/Currencies'}">
+                            <core:Item key="{appModel>Code}" text="{appModel>Code}"/>
+                        </ComboBox>
+
+                        <!-- Payment Terms -->
+                        <Label text="Payment Terms"/>
+                        <Input value="{contractData>/PaymentTerms}" placeholder="e.g., Net 30, Milestone-based"/>
+                        
+                        <!-- Applicable Taxes/Duties -->
+                        <Label text="Applicable Taxes/Duties"/>
+                        <Input value="{contractData>/TaxesDuties}" placeholder="e.g., VAT, Sales Tax"/>
+
+                        <!-- Performance Security or Retention -->
+                        <Label text="Performance Security / Retention"/>
+                        <Input value="{contractData>/RetentionDetails}" placeholder="e.g., 10% retention, $10,000 security"/>
+
+                        <!-- Price Escalation/Revision Clause -->
+                        <Label text="Price Escalation/Revision Clause"/>
+                        <TextArea value="{contractData>/PriceEscalationClause}" rows="2" placeholder="Details of escalation or revision clauses"/>
+
+                    </form:content>
+                </form:SimpleForm>
+            </IconTabFilter>
+            
+            <!-- 4. Obligations/Deliverables Tab -->
+            <IconTabFilter key="Obligations/Deliverables" text="Obligations and Deliverables">
+                <form:SimpleForm 
+                    editable="{appModel>/isFieldEditable}" 
+                    layout="ResponsiveGridLayout"
+                    class="sapUiTinyMarginTop sapUiNoMarginBeginEnd"
+                    title="Services and Requirements">
+                    <form:content>
+                        
+                        <!-- Deliverables/Services Summary -->
+                        <Label text="Deliverables/Services Summary" required="true"/>
+                        <TextArea value="{contractData>/DeliverablesSummary}" rows="4" placeholder="Brief summary of services or goods provided"/>
+
+                        <!-- Performance Standards / KPIs -->
+                        <Label text="Performance Standards / KPIs"/>
+                        <TextArea value="{contractData>/KPIs}" rows="3" placeholder="List key performance indicators or standards"/>
+
+                        <!-- Reporting Requirements -->
+                        <Label text="Reporting Requirements"/>
+                        <Input value="{contractData>/ReportingRequirements}" placeholder="Nature and frequency (e.g., Monthly status reports)"/>
+                        
+                        <!-- Insurance Requirements -->
+                        <Label text="Insurance Requirements"/>
+                        <TextArea value="{contractData>/InsuranceRequirements}" rows="2" placeholder="Details of required insurance policies"/>
+
+                        <!-- Subcontracting -->
+                        <Label text="Subcontracting Permitted?"/>
+                        <Switch state="{contractData>/SubcontractingAllowed}" type="AcceptReject"/>
+
+                    </form:content>
+                </form:SimpleForm>
+            </IconTabFilter>
+            
+            <!-- 5. Legal and Risk Provisions Tab -->
+            <IconTabFilter key="Legal" text="Legal and Risk Provisions">
+                <form:SimpleForm 
+                    editable="{appModel>/isFieldEditable}" 
+                    layout="ResponsiveGridLayout"
+                    class="sapUiTinyMarginTop sapUiNoMarginBeginEnd"
+                    title="Legal and Risk">
+                    <form:content>
+                        
+                        <!-- Governing Law -->
+                        <Label text="Governing Law"/>
+                        <Input value="{contractData>/GoverningLaw}" placeholder="e.g., Laws of the State of New York"/>
+
+                        <!-- Dispute Resolution Mechanism -->
+                        <Label text="Dispute Resolution Mechanism"/>
+                        <TextArea value="{contractData>/DisputeResolution}" rows="3" placeholder="e.g., Arbitration in London, governed by ICC Rules"/>
+
+                        <!-- Limitation of Liability -->
+                        <Label text="Limitation of Liability"/>
+                        <Input value="{contractData>/LimitationOfLiability}" placeholder="Details of agreed caps (e.g., 1x Contract Value)"/>
+
+                        <!-- Confidentiality Obligations -->
+                        <Label text="Confidentiality Obligations"/>
+                        <TextArea value="{contractData>/Confidentiality}" rows="2" placeholder="Reference to clauses or duration"/>
+
+                        <!-- Intellectual Property Rights -->
+                        <Label text="Intellectual Property Rights"/>
+                        <TextArea value="{contractData>/IPR}" rows="2" placeholder="Ownership of IP created under the contract"/>
+
+                        <!-- Compliance Requirements -->
+                        <Label text="Compliance Requirements"/>
+                        <MultiInput 
+                            value="{contractData>/ComplianceRequirements}" 
+                            placeholder="e.g., Anti-bribery, AML, ESG, GDPR"
+                        />
+                        
+                    </form:content>
+                </form:SimpleForm>
+            </IconTabFilter>
+            
+            <!-- 6. Lifecycle Management Tab -->
+            <IconTabFilter key="Lifecycle Management" text="Lifecycle Management">
+                <form:SimpleForm 
+                    editable="{appModel>/isFieldEditable}" 
+                    layout="ResponsiveGridLayout"
+                    class="sapUiTinyMarginTop sapUiNoMarginBeginEnd"
+                    title="Management and Workflow">
+                    <form:content>
+                        
+                        <!-- Contract Owner -->
+                        <Label text="Contract Owner" required="true"/>
+                        <Input value="{contractData>/ContractOwnerID}" placeholder="Internal owner ID/Name"/>
+                        
+                        <!-- Legal Reviewer / Approver -->
+                        <Label text="Legal Reviewer / Approver"/>
+                        <Input value="{contractData>/LegalReviewerID}" placeholder="User ID/Name"/>
+
+                        <!-- Commercial Approver -->
+                        <Label text="Commercial Approver"/>
+                        <Input value="{contractData>/CommercialApproverID}" placeholder="User ID/Name"/>
+
+                        <!-- Current Status -->
+                        <Label text="Current Status" required="true"/>
+                        <Select selectedKey="{contractData>/CurrentStatusID}"
+                            items="{path: 'appModel>/ContractStatuses'}">
+                            <core:Item key="{appModel>ID}" text="{appModel>Name}"/>
+                        </Select>
+
+                        <!-- Amendment/Variation -->
+                        <Label text="Amendment/Variation References"/>
+                        <MultiInput 
+                            value="{contractData>/AmendmentReferences}" 
+                            placeholder="References to addenda or amendments"
+                        />
+                        
+                        <!-- Linked Documents -->
+                        <Label text="Linked Documents"/>
+                        <MultiInput 
+                            value="{contractData>/LinkedDocuments}" 
+                            placeholder="File names, annexures, schedules"
+                        />
+                        
+                    </form:content>
+                </form:SimpleForm>
+            </IconTabFilter>
+            
+            <!-- 7. Alerts and Monitoring Tab -->
+            <IconTabFilter key="Alerts" text="Alerts and Monitoring">
+                <form:SimpleForm 
+                    editable="{appModel>/isFieldEditable}" 
+                    layout="ResponsiveGridLayout"
+                    class="sapUiTinyMarginTop sapUiNoMarginBeginEnd"
+                    title="Alerts and Review Schedule">
+                    <form:content>
+                        
+                        <!-- Renewal Alert Period -->
+                        <Label text="Renewal Alert Period"/>
+                        <Input value="{contractData>/RenewalAlertDays}" placeholder="Number of days prior to expiry (e.g., 90)"/>
+
+                        <!-- Performance / Obligation Review Dates -->
+                        <Label text="Performance / Obligation Review Dates"/>
+                        <MultiInput 
+                            value="{contractData>/PerformanceReviewDates}" 
+                            placeholder="Enter scheduled review dates"
+                            showValueHelp="true" 
+                            valueHelpRequest="onDateValueHelp"
+                        />
+                        
+                        <!-- Payment Milestone Triggers -->
+                        <Label text="Payment Milestone Triggers"/>
+                        <MultiInput 
+                            value="{contractData>/PaymentMilestoneTriggers}" 
+                            placeholder="Description of payment triggers"
+                        />
+
+                        <!-- Audit/Compliance Check Dates -->
+                        <Label text="Audit/Compliance Check Dates"/>
+                        <MultiInput 
+                            value="{contractData>/AuditCheckDates}" 
+                            placeholder="Scheduled audit or compliance check dates"
+                            showValueHelp="true" 
+                            valueHelpRequest="onDateValueHelp"
+                        />
+                        
+                    </form:content>
+                </form:SimpleForm>
+            </IconTabFilter>
+            
+        </items>
+    </IconTabBar>
+</core:FragmentDefinition>

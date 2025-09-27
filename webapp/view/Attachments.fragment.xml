@@ -1,0 +1,157 @@
+<core:FragmentDefinition xmlns:plugins="sap.m.plugins" xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:f="sap.f"
+    xmlns:grid="sap.ui.layout.cssgrid"
+    xmlns:upload="sap.m.upload">
+    <f:GridList class="sapUiMediumMarginTop sapUiMediumMarginBegin" width="96%">
+        <f:GridListItem>
+            <Table id ="UploadSetTable" sticky ="ColumnHeaders,HeaderToolbar" width ="auto" mode ="MultiSelect" fixedLayout ="false" inset ="true" autoPopinMode ="true" hiddenInPopin ="None" items ="{ path : 'attachments', templateShareable : true, parameters : { $$ownRequest:true, $$updateGroupId : 'updateAttachments', $$operationMode : 'Server'}}" selectionChange ="onSelectionChange" >
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="Uploaded ({= ${attachments}.length})" level="H2" />
+                        <ToolbarSpacer />
+                        <SearchField width="20%" liveChange=".onSearchAssets">
+                            <layoutData>
+                                <OverflowToolbarLayoutData priority="NeverOverflow" />
+                            </layoutData>
+                        </SearchField>
+                        <ToolbarSeparator class="sapUiSmallMarginBeginEnd" />
+                        <upload:ActionsPlaceholder id="uploadButton" placeholderFor="UploadButtonPlaceholder" />
+                        <Button id="downloadSelectedButton" text="{i18n>Assets_Download}" enabled="false" press="onDownloadFiles"  />
+                        <MenuButton text="{i18n>Assets_Add}">
+                            <menu>
+                                <Menu>
+                                    <MenuItem text="URL" press="openAddOrEditDialog" />
+                                    <MenuItem text="Document Without File" press=".openDocumentWithoutFileDialog" />
+                                </Menu>
+                            </menu>
+                            <layoutData>
+                                <OverflowToolbarLayoutData priority="AlwaysOverflow" />
+                            </layoutData>
+                        </MenuButton>
+                        <Button id="removeDocumentButton" text="{i18n>Assets_Remove}" press=".onRemoveButtonFromMenuDocumentHandler" enabled="false">
+                            <layoutData>
+                                <OverflowToolbarLayoutData priority="AlwaysOverflow" />
+                            </layoutData>
+                        </Button>
+                        <Button id="renameButton" enabled="false" press="onRenameDocument" text="{i18n>Assets_Rename}">
+                            <layoutData>
+                                <OverflowToolbarLayoutData priority="AlwaysOverflow" />
+                            </layoutData>
+                        </Button>
+                        <Button id="editUrlButton" text="{i18n>Assets_EditURL}" enabled="false" press="onEditUrl">
+                            <layoutData>
+                                <OverflowToolbarLayoutData priority="AlwaysOverflow" />
+                            </layoutData>
+                        </Button>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <dependents>
+                <plugins:UploadSetwithTable 
+						multiple="true"
+						beforeInitiatingItemUpload="onBeforeInitiatingItemUpload"
+						beforeUploadStarts="onBeforeUploadStarts"
+						itemRenamed="onDocumentRenamedSuccess"
+						uploadCompleted="onUploadCompleted"
+						onActivated="onPluginActivated"
+						cloudFilePickerEnabled="true"
+                        
+						actions="uploadButton"
+                        fileTypes= "{appModel>/validAssetTypes}"
+						>
+                        <plugins:rowConfiguration>
+							<upload:UploadItemConfiguration 
+								fileNamePath="file_name"
+								mediaTypePath="media_type"
+								urlPath="file_url"
+                                previewablePath="previewable"
+                                isTrustedSourcePath="trustedSource"
+								></upload:UploadItemConfiguration>
+							</plugins:rowConfiguration>
+						</plugins:UploadSetwithTable>
+				</dependents>
+                <!-- <dependents>
+                    <plugins.UploadSetwithTable multiple="true" beforeInitiatingItemUpload="onBeforeInitiatingItemUpload" uploadUrl="/uploadFiles" beforeUploadStarts="onBeforeUploadStarts" itemRenamed="onDocumentRenamedSuccess" uploadCompleted="onUploadCompleted" itemValidationHandler=".itemValidationCallback">
+                        <rowConfiguration>
+                            <upload.UploadItemConfiguration fileNamePath="{file_name}" mediaTypePath="{file_type}" urlPath="/odata/v4/admin/Assets({ID})/file_content"/>
+                        </rowConfiguration>
+                    </plugins.UploadSetwithTable>
+                </dependents> -->
+                <columns>
+                    <Column id="assetName" importance="High">
+                        <header>
+                            <Label text="{i18n>Assets_AssetName}" />
+                        </header>
+                    </Column>
+                    <Column id="assetDescription">
+                        <header>
+                            <Label text="{i18n>Assets_Description}" />
+                        </header>
+                    </Column>
+                    <Column id="assetDimensions">
+                        <header>
+                            <Label text="{i18n>Assets_Dimensions}" />
+                        </header>
+                    </Column>
+                    <Column id="assetType">
+                        <header>
+                            <Label text="{i18n>Assets_AssetType}" />
+                        </header>
+                    </Column>
+                    <Column id="assetTags">
+                        <header>
+                            <Label text="{i18n>Assets_Tags}" />
+                        </header>
+                    </Column>
+                    <Column id="embeddedLink">
+                        <header>
+                            <Label text="{i18n>Assets_EmbeddedLink}" />
+                        </header>
+                    </Column>
+                    <Column id="uploadedBy">
+                        <header>
+                            <Label text="{i18n>Assets_UploadedBy}" />
+                        </header>
+                    </Column>
+                    <Column id="uploadedOn">
+                        <header>
+                            <Label text="{i18n>Assets_UploadedOn}" />
+                        </header>
+                    </Column>
+                    <Column id="actionButton" importance="High" />
+                </columns>
+
+                <!-- Items aggregation with template UploadSetwithTableItem definition for each row -->
+                <items>
+                    <!-- highlight="{=${uploadState} === 'Complete' ? 'Indication05' : null }" previewable="{previewable}" fileSize="{fileSize}" url="{embedded_link}"-->
+                    <!-- <plugins:UploadSetwithTable fileName="{file_name}" mediaType="{file_type}" url="/odata/v4/admin/Assets({ID})/file_content"> -->
+                    <!-- Cells with cell template defining content for each column (cells and columns work with 1:1 mapping) -->
+                    <ColumnListItem>
+                        <cells>
+                            <HBox>
+                                <!-- visible="{= ${imageUrl} !== undefined}" -->
+                                <Image src="{file_url}" class="sapMUSTItemImage sapMUSTItemIcon" />
+                                <!-- visible="{= ${imageUrl} === undefined || ${imageUrl} === '' } -->
+                                <!-- <core:Icon src="{parts: ['file_type', 'file_name'], formatter: '.getIconSrc' }" color="white" class="sapMUSTItemImage sapMUSTItemIcon" /> -->
+                                <VBox class="sapUiTinyMargin sapUiSmallMarginBegin">
+                                    <Link text="{file_name}" press="openPreview" class="sapUiTinyMarginBottom"/>
+                                    <!-- <Text text="{documentType}" class="sapUiTinyMarginTop" /> -->
+                                </VBox>
+                            </HBox>
+                            <Text text="{desc}" />
+                            <Text text="{dimension}" />
+                            <Text text="{media_type}" />
+                            <Text text="{tags}" />
+                            <Text text="{embedded_link}" />
+                            <Text text="{createdBy}" />
+                            <Text text="{createdAt}" />
+                            <Button class="sapUiTinyMarginBegin" type="Transparent" icon="sap-icon://decline" press="onRemoveFiles" />
+                        </cells>
+                    </ColumnListItem>
+                    <!-- </plugins:UploadSetwithTable> -->
+                </items>
+            </Table>
+        </f:GridListItem>
+    </f:GridList>
+</core:FragmentDefinition>

@@ -1,0 +1,336 @@
+<mvc:View controllerName="cms.project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    xmlns:columnmenu="sap.m.table.columnmenu" >
+
+    <Page id="productsPage" showHeader="false">
+        <content>
+            <table:Table id="tblProducts" selectionMode="None" fixedColumnCount="3" rows="{path: 'contracts>/data', parameters: { operationMode: 'Server' }, sorter: { path: 'product_id', descending: true }}" enableColumnFreeze="true" enableCellFilter="true" filter="onTableFilter" rowsUpdated="onRowsUpdated" threshold="15"
+				enableBusyIndicator="true">
+                <table:extension>
+                    <OverflowToolbar design="Transparent" class="sapUiTinyMargin overflowToolbarBorder">
+                        <Title text="Contracts (25)" titleStyle="H3"/>
+                        <ToolbarSpacer/>
+                        <Button id="createProduct" text="Create Contract" icon="sap-icon://add-document" press="onNavigation('RouteView2')" type="Emphasized" visible="{= ${appModel>/userRole} === 'admin' || ${appModel>/userRole} === 'supplier'}"/>
+                        <Button id="clearFilters" enabled="false" visible="true" text="ClearFilters" icon="sap-icon://clear-filter" press="onClearFilters" tooltip="{i18n>Products_View_ClearFilters_Tooltip}"/>
+                        <Button icon="sap-icon://action-settings" press="onPersonalization"  />
+                        <Button id="exportProducts" press="handler.onExportData" icon="sap-icon://excel-attachment" />
+                    </OverflowToolbar>
+                </table:extension>
+                <!-- <table:dependents>
+                    <columnmenu:Menu id="menu">
+                        <columnmenu:items>
+                            <columnmenu:ActionItem icon="sap-icon://sort" label="Sort" press="onColumnHeaderItemPress"/>
+                            <columnmenu:ActionItem icon="sap-icon://table-column" label="Columns" press="onColumnHeaderItemPress"/>
+                        </columnmenu:items>
+                    </columnmenu:Menu>
+                </table:dependents> -->
+                <table:columns>
+    <!-- A. Contract Identification -->
+    <table:Column id="contract_id" filterProperty="contract_id" sortProperty="contract_id" width="10rem" >
+        <Label text="Contract ID" width="10rem"/>
+        <table:template>
+            <Text text="{contracts>contract_id}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="contract_title" filterProperty="contract_title" sortProperty="contract_title" width="10rem">
+        <Label text="Contract Title" wrapping="false"/>
+        <table:template>
+            <Text text="{contracts>contract_title}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="contract_type" filterProperty="contract_type" sortProperty="contract_type" width="10rem">
+        <Label text="Contract Type" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>contract_type}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="contract_number_ref_id" filterProperty="contract_number_ref_id" sortProperty="contract_number_ref_id" width="10rem">
+        <Label text="Contract Number / Reference ID" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>contract_number_ref_id}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    
+    <table:Column id="related_master_agreement" filterProperty="related_master_agreement" sortProperty="related_master_agreement" width="10rem">
+        <Label text="Related Master Agreement" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>related_master_agreement}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="project_business_unit" filterProperty="project_business_unit" sortProperty="project_business_unit" width="10rem">
+        <Label text="Project / Business Unit" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>project_business_unit}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+
+    <!-- B. Parties -->
+    <table:Column id="contracting_entity" filterProperty="contracting_entity" sortProperty="contracting_entity" width="10rem">
+        <Label text="Contracting Entity" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>contracting_entity}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="counterparty_legal_names" filterProperty="counterparty_legal_names" sortProperty="counterparty_legal_names" width="10rem">
+        <Label text="Counterparty/Parties Legal Name(s)" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>counterparty_legal_names}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="counterparty_type" filterProperty="counterparty_type" sortProperty="counterparty_type" width="10rem">
+        <Label text="Counterparty Type" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>counterparty_type}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="counterparty_registered_address" filterProperty="counterparty_registered_address" sortProperty="counterparty_registered_address" width="10rem">
+        <Label text="Counterparty Registered Address" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>counterparty_registered_address}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="country_of_incorporation" filterProperty="country_of_incorporation" sortProperty="country_of_incorporation" width="10rem">
+        <Label text="Country of Incorporation" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>country_of_incorporation}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="counterparty_contact_person" filterProperty="counterparty_contact_person" sortProperty="counterparty_contact_person" width="10rem">
+        <Label text="Counterparty Contact Person" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>counterparty_contact_person}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+
+    <!-- C. Dates -->
+    <table:Column id="effective_date" filterProperty="effective_date" sortProperty="effective_date" width="10rem">
+        <Label text="Effective Date" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>effective_date}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="execution_signature_date" filterProperty="execution_signature_date" sortProperty="execution_signature_date" width="10rem">
+        <Label text="Execution / Signature Date" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>execution_signature_date}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="commencement_date" filterProperty="commencement_date" sortProperty="commencement_date" width="10rem">
+        <Label text="Commencement Date" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>commencement_date}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="expiry_date" filterProperty="expiry_date" sortProperty="expiry_date" width="10rem">
+        <Label text="Expiry Date" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>expiry_date}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="renewal_option" filterProperty="renewal_option" sortProperty="renewal_option" width="10rem">
+        <Label text="Renewal Option" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>renewal_option}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="notice_period" filterProperty="notice_period" sortProperty="notice_period" width="10rem">
+        <Label text="Notice Period for termination or renewal" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>notice_period}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="key_milestone_dates" filterProperty="key_milestone_dates" sortProperty="key_milestone_dates" width="10rem">
+        <Label text="Key Milestone Dates" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>key_milestone_dates}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+
+    <!-- D. Financials -->
+    <table:Column id="contract_value_total" filterProperty="contract_value_total" sortProperty="contract_value_total" width="10rem">
+        <Label text="Contract Value (total)" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>contract_value_total}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="currency" filterProperty="currency" sortProperty="currency" width="10rem">
+        <Label text="Currency" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>currency}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="payment_terms" filterProperty="payment_terms" sortProperty="payment_terms" width="10rem">
+        <Label text="Payment Terms" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>payment_terms}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="applicable_taxes_duties" filterProperty="applicable_taxes_duties" sortProperty="applicable_taxes_duties" width="10rem">
+        <Label text="Applicable Taxes/Duties" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>applicable_taxes_duties}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="performance_security_retention" filterProperty="performance_security_retention" sortProperty="performance_security_retention" width="10rem">
+        <Label text="Performance Security or Retention" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>performance_security_retention}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="price_escalation_revision_clause" filterProperty="price_escalation_revision_clause" sortProperty="price_escalation_revision_clause" width="10rem">
+        <Label text="Price Escalation/Revision Clause" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>price_escalation_revision_clause}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+
+    <!-- E. Obligations & Deliverables -->
+    <table:Column id="deliverables_services_summary" filterProperty="deliverables_services_summary" sortProperty="deliverables_services_summary" width="10rem">
+        <Label text="Deliverables/Services Summary" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>deliverables_services_summary}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="performance_standards_kpis" filterProperty="performance_standards_kpis" sortProperty="performance_standards_kpis" width="10rem">
+        <Label text="Performance Standards / KPIs" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>performance_standards_kpis}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="reporting_requirements" filterProperty="reporting_requirements" sortProperty="reporting_requirements" width="10rem">
+        <Label text="Reporting Requirements" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>reporting_requirements}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="insurance_requirements" filterProperty="insurance_requirements" sortProperty="insurance_requirements" width="10rem">
+        <Label text="Insurance Requirements" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>insurance_requirements}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="subcontracting_permitted" filterProperty="subcontracting_permitted" sortProperty="subcontracting_permitted" width="10rem">
+        <Label text="Subcontracting (permitted?)" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>subcontracting_permitted}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+
+    <!-- F. Legal and Risk Provisions -->
+    <table:Column id="governing_law" filterProperty="governing_law" sortProperty="governing_law" width="10rem">
+        <Label text="Governing Law" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>governing_law}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="dispute_resolution_mechanism" filterProperty="dispute_resolution_mechanism" sortProperty="dispute_resolution_mechanism" width="10rem">
+        <Label text="Dispute Resolution Mechanism" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>dispute_resolution_mechanism}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="limitation_of_liability" filterProperty="limitation_of_liability" sortProperty="limitation_of_liability" width="10rem">
+        <Label text="Limitation of Liability" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>limitation_of_liability}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="confidentiality_obligations" filterProperty="confidentiality_obligations" sortProperty="confidentiality_obligations" width="10rem">
+        <Label text="Confidentiality Obligations" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>confidentiality_obligations}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="intellectual_property_rights" filterProperty="intellectual_property_rights" sortProperty="intellectual_property_rights" width="10rem">
+        <Label text="Intellectual Property Rights" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>intellectual_property_rights}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="compliance_requirements" filterProperty="compliance_requirements" sortProperty="compliance_requirements" width="10rem">
+        <Label text="Compliance Requirements" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>compliance_requirements}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+
+    <!-- G. Lifecycle Management -->
+    <table:Column id="contract_owner" filterProperty="contract_owner" sortProperty="contract_owner" width="10rem">
+        <Label text="Contract Owner" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>contract_owner}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="legal_reviewer_approver" filterProperty="legal_reviewer_approver" sortProperty="legal_reviewer_approver" width="10rem">
+        <Label text="Legal Reviewer / Approver" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>legal_reviewer_approver}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="commercial_approver" filterProperty="commercial_approver" sortProperty="commercial_approver" width="10rem">
+        <Label text="Commercial Approver" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>commercial_approver}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="current_status" filterProperty="current_status" sortProperty="current_status" width="10rem">
+        <Label text="Current Status" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>current_status}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="amendment_variation_refs" filterProperty="amendment_variation_refs" sortProperty="amendment_variation_refs" width="10rem">
+        <Label text="Amendment/Variation References" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>amendment_variation_refs}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="linked_documents" filterProperty="linked_documents" sortProperty="linked_documents" width="10rem">
+        <Label text="Linked Documents" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>linked_documents}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+
+    <!-- H. Alerts & Monitoring -->
+    <table:Column id="renewal_alert_period" filterProperty="renewal_alert_period" sortProperty="renewal_alert_period" width="10rem">
+        <Label text="Renewal Alert Period" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>renewal_alert_period}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="performance_review_dates" filterProperty="performance_review_dates" sortProperty="performance_review_dates" width="10rem">
+        <Label text="Performance / Obligation Review Dates" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>performance_review_dates}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="payment_milestone_triggers" filterProperty="payment_milestone_triggers" sortProperty="payment_milestone_triggers" width="10rem">
+        <Label text="Payment Milestone Triggers" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>payment_milestone_triggers}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+    <table:Column id="audit_compliance_check_dates" filterProperty="audit_compliance_check_dates" sortProperty="audit_compliance_check_dates" width="10rem">
+        <Label text="Audit/Compliance Check Dates" wrapping="true"/>
+        <table:template>
+            <Text text="{contracts>audit_compliance_check_dates}" wrapping="false"/>
+        </table:template>
+    </table:Column>
+                    <table:Column id="actions" width="90px">
+                        <Label text="{i18n>Products_View_Actions}" visible="false"/>
+                        <table:template>
+                            <HBox>
+                                <Button icon="{parts:[{path:'status'},{path:'appModel>/userRole'}], formatter: '.formatter.displayIcon'}" type="Emphasized" class="sapUiTinyMarginEnd" press="onProductEdit"/>
+                                <Button icon="sap-icon://delete" type="Reject" class="sapUiTinyMarginEnd" press="onProductDelete" enabled="{parts:[ {path:'status', targetType : 'any'},{path:'appModel>/userRole'}], formatter: '.formatter.disableButton'}"/>
+                            </HBox>
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+        </content>
+    </Page>
+</mvc:View>

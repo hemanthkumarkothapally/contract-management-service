@@ -1,0 +1,57 @@
+<core:FragmentDefinition xmlns:f="sap.ui.layout.form" xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:grid="sap.ui.layout.cssgrid">
+    
+          <f:SimpleForm
+    editable="true"
+        layout="ColumnLayout"
+        title="Contract Information"
+      
+        columnsM="1"
+        columnsL="2"
+        columnsXL="3"
+       
+    >
+        <f:content>
+            <Label text="Contract Title" required="true"/>
+            <Input 
+                id="contractTitleInput" 
+                placeholder="Enter contract title" 
+                value="{contractModel>/ContractTitle}" 
+            />
+
+            <Label text="Contract Number / Reference ID"/>
+            <Input 
+                id="contractNumberInput" 
+                placeholder="Enter contract ID" 
+                value="{contractModel>/ContractNumber}" 
+            />
+
+            <Label text="Contract Type" required="true"/>
+            <ComboBox 
+                id="contractTypeSelect" 
+                selectedKey="{contractModel>/ContractTypeID}" 
+                items="{path: 'contractModel>/ValidContractTypes'}"
+            >
+                <core:Item key="{contractModel>ID}" text="{contractModel>Name}" />
+            </ComboBox>
+
+            <Label text="Related Master Agreement"/>
+            <Input 
+                id="masterAgreementInput" 
+                placeholder="Enter reference ID" 
+                value="{contractModel>/MasterAgreementID}"
+            />
+
+            <Label text="Project / Business Unit"/>
+            <ComboBox 
+                id="businessUnitSelect" 
+                selectedKey="{contractModel>/BusinessUnitID}" 
+                items="{path: 'contractModel>/ValidBusinessUnits'}"
+            >
+                <core:Item key="{contractModel>ID}" text="{contractModel>Name}" />
+            </ComboBox>
+        </f:content>
+    </f:SimpleForm>
+       
+</core:FragmentDefinition>
